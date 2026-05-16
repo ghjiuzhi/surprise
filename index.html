@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>樊梓宸的登月芯片生日任务</title>
+  </head>
+  <body class="intro-open">
+    <main class="app-shell">
+      <canvas id="space-scene" aria-label="登月与模拟IC生日三维场景"></canvas>
+      <canvas id="fx-layer" aria-hidden="true"></canvas>
+      <div id="spark-layer" aria-hidden="true"></div>
+      <div id="secretMessage" class="secret-message" aria-live="polite"></div>
+
+      <section id="introGate" class="intro-gate" aria-label="生日惊喜启动">
+        <div class="intro-orbit" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="intro-copy">
+          <span class="intro-kicker">CLASSIFIED LUNAR IC GIFT · 06.12</span>
+          <h2>樊梓宸<br />专属登月任务</h2>
+          <p>按住启动，点亮模拟 IC 核心，把所有藏好的喜欢发射到他的下一岁轨道。</p>
+          <button id="holdLaunch" class="hold-launch" type="button">
+            <i data-lucide="rocket"></i>
+            <span>按住启动任务</span>
+            <strong id="holdProgress"></strong>
+          </button>
+        </div>
+      </section>
+
+      <section class="mission-panel" aria-label="生日任务控制台">
+        <div class="mission-kicker">
+          <span class="pulse-dot"></span>
+          <span id="phaseLabel">APOLLO IC MISSION READY</span>
+        </div>
+        <h1>
+          <span id="heroName">樊梓宸</span>
+          <span>生日快乐</span>
+        </h1>
+        <p id="missionCopy">
+          6.12 专属任务：发射登月火箭，点亮芯片核心，把偏爱、心动和好运调成最稳定的下一岁偏置点。
+        </p>
+
+        <div class="controls" aria-label="任务参数">
+          <label>
+            <span>代号</span>
+            <input id="nameInput" type="text" value="樊梓宸" maxlength="14" />
+          </label>
+          <label>
+            <span>生日</span>
+            <input id="yearInput" type="text" value="6.12" maxlength="5" />
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="launchButton" class="primary-button" type="button">
+            <i data-lucide="rocket"></i>
+            <span>点火</span>
+          </button>
+          <button id="lunarButton" class="ghost-button" type="button">
+            <i data-lucide="moon"></i>
+            <span>登月</span>
+          </button>
+          <button id="chipButton" class="ghost-button" type="button">
+            <i data-lucide="cpu"></i>
+            <span>芯片</span>
+          </button>
+          <button id="orbitButton" class="ghost-button" type="button">
+            <i data-lucide="orbit"></i>
+            <span>换轨</span>
+          </button>
+          <button id="patchButton" class="ghost-button" type="button">
+            <i data-lucide="badge"></i>
+            <span>徽章</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="ic-panel" aria-label="模拟IC状态">
+        <div class="panel-title">
+          <i data-lucide="cpu"></i>
+          <span>ANALOG IC LAB</span>
+        </div>
+        <canvas id="waveCanvas" width="480" height="130" aria-label="模拟信号波形"></canvas>
+        <div class="ic-grid">
+          <div>
+            <span>BIAS</span>
+            <strong id="biasStatus">1.21 V</strong>
+          </div>
+          <div>
+            <span>GAIN</span>
+            <strong id="gainStatus">42.0 dB</strong>
+          </div>
+          <div>
+            <span>NOISE</span>
+            <strong id="noiseFloor">18 nV/√Hz</strong>
+          </div>
+          <div>
+            <span>LOCK</span>
+            <strong id="signalLock">PHASED</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="telemetry" aria-label="任务遥测">
+        <div>
+          <span>APOGEE</span>
+          <strong id="altitude">384,400 km</strong>
+        </div>
+        <div>
+          <span>HEART RATE</span>
+          <strong id="heartRate">121 bpm</strong>
+        </div>
+        <div>
+          <span>WISH VECTOR</span>
+          <strong id="wishVector">LOCKED</strong>
+        </div>
+      </aside>
+
+      <section id="patchModal" class="patch-modal" hidden aria-label="任务徽章">
+        <div class="patch-stage">
+          <canvas id="patchCanvas" width="900" height="900"></canvas>
+          <button id="closePatch" class="icon-button" type="button" aria-label="关闭徽章">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
